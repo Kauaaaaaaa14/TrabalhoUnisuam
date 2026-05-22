@@ -1,0 +1,57 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Identificação</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <ion-card class="card-aluno">
+
+    <div class="foto-wrapper">
+      <img [src]="fotoAluno" alt="Foto do aluno" />
+    </div>
+
+    <ion-card-header>
+      <ion-card-subtitle>Aluno</ion-card-subtitle>
+      <ion-card-title>{{ nomeCompleto }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item lines="full">
+        <ion-icon name="id-card-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <p>Matrícula</p>
+          <h3>{{ matricula }}</h3>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="full">
+        <ion-icon name="school-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <p>Turma</p>
+          <h3>{{ turma }}</h3>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="full">
+        <ion-icon name="business-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <p>Unidade</p>
+          <h3>{{ unidade }}</h3>
+        </ion-label>
+      </ion-item>
+
+      <ion-item lines="none">
+        <ion-icon name="sunny-outline" slot="start" color="primary"></ion-icon>
+        <ion-label>
+          <p>Período</p>
+          <h3>{{ periodo }}</h3>
+        </ion-label>
+      </ion-item>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

@@ -1,0 +1,65 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Produto {{ produtos.length ? (indiceAtual + 1) : 0 }} / {{ produtos.length }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div *ngIf="carregando" class="centro">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Carregando produtos da FakeStore API...</p>
+  </div>
+
+  <div *ngIf="erro" class="centro erro">
+    <p>{{ erro }}</p>
+  </div>
+
+  <ion-card *ngIf="!carregando && produtoAtual as produto" class="card-produto">
+
+    <div class="img-wrapper">
+      <img [src]="produto.image" [alt]="produto.title" />
+    </div>
+
+    <ion-card-header>
+      <ion-card-subtitle>{{ produto.category | titlecase }}</ion-card-subtitle>
+      <ion-card-title>{{ produto.title }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <p class="descricao">{{ produto.description }}</p>
+      <h2 class="preco">R$ {{ produto.price | number:'1.2-2':'pt-BR' }}</h2>
+      <p class="id-produto">id: {{ produto.id }}</p>
+    </ion-card-content>
+
+    <ion-grid>
+      <ion-row>
+        <!-- Botão 2 — ANTERIOR (vermelho) -->
+        <ion-col size="6">
+          <ion-button
+            expand="block"
+            color="anterior"
+            [disabled]="isInicioDaLista()"
+            (click)="anterior()">
+            <ion-icon name="arrow-back" slot="start"></ion-icon>
+            Anterior
+          </ion-button>
+        </ion-col>
+
+        <!-- Botão 1 — PRÓXIMO (azul) -->
+        <ion-col size="6">
+          <ion-button
+            expand="block"
+            color="proximo"
+            [disabled]="isFinalDaLista()"
+            (click)="proximo()">
+            Próximo
+            <ion-icon name="arrow-forward" slot="end"></ion-icon>
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </ion-card>
+
+</ion-content>

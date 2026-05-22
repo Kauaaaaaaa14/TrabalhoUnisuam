@@ -1,0 +1,89 @@
+// Trabalho Kauã - CSS Custom Properties
+// Cores específicas dos botões da Tab 2: anterior (vermelho), próximo (azul)
+
+:root {
+  /* Ionic theme padrão */
+  --ion-color-primary: #3880ff;
+  --ion-color-primary-rgb: 56, 128, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #3171e0;
+  --ion-color-primary-tint: #4c8dff;
+
+  --ion-color-secondary: #3dc2ff;
+  --ion-color-secondary-rgb: 61, 194, 255;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #36abe0;
+  --ion-color-secondary-tint: #50c8ff;
+
+  /* === CUSTOM PROPERTIES DO TRABALHO === */
+
+  /* Cor do botão "Anterior" (Tab 2) - Vermelho */
+  --cor-botao-anterior: #e63946;
+  --cor-botao-anterior-shade: #c92d3a;
+  --cor-botao-anterior-tint: #ec5562;
+
+  /* Cor do botão "Próximo" (Tab 2) - Azul */
+  --cor-botao-proximo: #1d68f0;
+  --cor-botao-proximo-shade: #1a5bd1;
+  --cor-botao-proximo-tint: #3a7df3;
+
+  /* Cor do botão "Mostrar todos" (Tab 3) */
+  --cor-botao-mostrar: #2a9d8f;
+  --cor-botao-mostrar-shade: #258a7e;
+  --cor-botao-mostrar-tint: #3fa89c;
+
+  /* Cor do botão "Suprimir lista" (Tab 3) */
+  --cor-botao-suprimir: #f4a261;
+  --cor-botao-suprimir-shade: #d78e55;
+  --cor-botao-suprimir-tint: #f5ae74;
+
+  /* Cor do preço (R$) */
+  --cor-preco: #2a9d8f;
+
+  /* Card */
+  --cor-card-fundo: #ffffff;
+  --cor-card-borda: #e9ecef;
+  --cor-card-sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Fonte */
+  --fonte-app: 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+/* Classes Ionic personalizadas, para uso em color="anterior" e color="proximo" */
+.ion-color-anterior {
+  --ion-color-base: var(--cor-botao-anterior);
+  --ion-color-base-rgb: 230, 57, 70;
+  --ion-color-contrast: #ffffff;
+  --ion-color-contrast-rgb: 255, 255, 255;
+  --ion-color-shade: var(--cor-botao-anterior-shade);
+  --ion-color-tint: var(--cor-botao-anterior-tint);
+}
+
+.ion-color-proximo {
+  --ion-color-base: var(--cor-botao-proximo);
+  --ion-color-base-rgb: 29, 104, 240;
+  --ion-color-contrast: #ffffff;
+  --ion-color-contrast-rgb: 255, 255, 255;
+  --ion-color-shade: var(--cor-botao-proximo-shade);
+  --ion-color-tint: var(--cor-botao-proximo-tint);
+}
+
+.ion-color-mostrar {
+  --ion-color-base: var(--cor-botao-mostrar);
+  --ion-color-base-rgb: 42, 157, 143;
+  --ion-color-contrast: #ffffff;
+  --ion-color-contrast-rgb: 255, 255, 255;
+  --ion-color-shade: var(--cor-botao-mostrar-shade);
+  --ion-color-tint: var(--cor-botao-mostrar-tint);
+}
+
+.ion-color-suprimir {
+  --ion-color-base: var(--cor-botao-suprimir);
+  --ion-color-base-rgb: 244, 162, 97;
+  --ion-color-contrast: #ffffff;
+  --ion-color-contrast-rgb: 255, 255, 255;
+  --ion-color-shade: var(--cor-botao-suprimir-shade);
+  --ion-color-tint: var(--cor-botao-suprimir-tint);
+}

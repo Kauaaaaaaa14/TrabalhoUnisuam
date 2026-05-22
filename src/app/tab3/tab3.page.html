@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Lista de produtos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Botão 1: apresenta todos os produtos -->
+  <ion-button
+    *ngIf="!mostrarLista"
+    expand="block"
+    color="mostrar"
+    (click)="apresentarTodos()"
+    [disabled]="carregando">
+    <ion-icon name="list-outline" slot="start"></ion-icon>
+    Apresentar todos os produtos
+  </ion-button>
+
+  <!-- Botão "suprimir lista": só aparece após o clique no botão 1 -->
+  <ion-button
+    *ngIf="mostrarLista"
+    expand="block"
+    color="suprimir"
+    (click)="suprimirLista()">
+    <ion-icon name="trash-outline" slot="start"></ion-icon>
+    Suprimir lista da tela
+  </ion-button>
+
+  <div *ngIf="carregando" class="centro">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Carregando produtos...</p>
+  </div>
+
+  <ion-list *ngIf="mostrarLista && !carregando" lines="none">
+    <ion-card *ngFor="let produto of produtos" class="card-item">
+
+      <div class="topo">
+        <div class="img-mini">
+          <img [src]="produto.image" [alt]="produto.title" />
+        </div>
+
+        <div class="info">
+          <ion-card-subtitle>{{ produto.category | titlecase }}</ion-card-subtitle>
+          <ion-card-title>{{ produto.title }}</ion-card-title>
+          <p class="descricao">{{ produto.description }}</p>
+        </div>
+      </div>
+
+      <div class="rodape">
+        <span class="id">id: {{ produto.id }}</span>
+        <span class="preco">R$ {{ produto.price | number:'1.2-2':'pt-BR' }}</span>
+        <ion-icon name="cart-outline" class="carrinho"></ion-icon>
+      </div>
+
+    </ion-card>
+  </ion-list>
+
+</ion-content>
